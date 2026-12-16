@@ -28,8 +28,8 @@ The two phones can be signed in to different Apple IDs. Only Xcode on the build 
 
 | Link | Where it comes from | What happens |
 | --- | --- | --- |
-| `https://click-bracelet.vercel.app/add/<code>` | **Share link and QR code** in You → Share my Click | Opens the website, which works for anyone (sign in, "Add <name>?"). On an iPhone with the app, tap **Open in app** in the website's top bar to continue in Click. |
-| `clickbracelet://add/<code>` | **"For NFC tags"** in the same Share sheet | Write it to an NFC tag. Tapping the tag opens Click straight to "Add <name>?". |
+| `https://click-bracelet.vercel.app/add/<code>` | **Share link and QR code** in You → Share my Click | Opens the website, which works for anyone (sign in, then the confirm card for that person). On an iPhone with the app, tap **Open in app** in the website's top bar to continue in Click. |
+| `clickbracelet://add/<code>` | **"For NFC tags"** in the same Share sheet | Write it to an NFC tag. Tapping the tag opens Click straight to the confirm card for that person. |
 | `clickbracelet://click/<click id>` | A click's ID in Supabase (`clicks` table) | Opens Click to that click, expanded. The ID must belong to the account signed in on that phone. |
 
 iPhones (XS or newer) read URL tags in the background, with no NFC permission needed in the app: hold the phone near the tag, tap the banner, and Click opens.
@@ -111,7 +111,7 @@ In Xcode, select the **Click** project, then the **Click** target, then **Signin
 - **Team:** your Personal Team (the Apple ID from 1.4)
 - **Automatically manage signing:** on
 
-If Xcode shows an error that the bundle identifier `com.ab360.click-bracelet` is unavailable, another Apple team already owns it. Change `ios.bundleIdentifier` in `app.json` to something unique, for example `com.<yourname>.clickbracelet`, then run 2.1 again and redo this step. Links keep working, because they use the `clickbracelet` scheme, not the bundle ID.
+If Xcode shows an error that the bundle identifier `com.sabinechung.clickbracelet` is unavailable, another Apple team already owns it. Change `ios.bundleIdentifier` in `app.json` to something unique, for example `com.<yourname>.clickbracelet`, then run 2.1 again and redo this step. Links keep working, because they use the `clickbracelet` scheme, not the bundle ID.
 
 `--clean` in 2.1 resets this setting, so redo 2.2 whenever you run prebuild with `--clean`.
 
@@ -142,12 +142,12 @@ On each phone:
 2. A brand-new account gets the demo clicks automatically. Fill in the profile (name, photo, interests, socials) under **You → Edit profile**.
 
 Then try each way of sharing, in both directions:
-- **Share link:** on phone A, go to **You → Share my Click → Share link** and send it to phone B. On B, open the link. The website opens; tap **Open in app**, and Click shows "Add <A>?". Tap **Add to my clicks**, and A's card opens expanded.
+- **Share link:** on phone A, go to **You → Share my Click → Share link** and send it to phone B. On B, open the link. The website opens; tap **Open in app**, and Click shows A's confirm card. Tap **You clicked with <A>**, and A's card opens expanded.
 - **QR code:** phone B scans phone A's QR code with the Camera app, with the same result as the share link.
 - **NFC tag:**
   1. In **Share my Click**, copy the **For NFC tags** link (`clickbracelet://add/<code>`).
   2. Write it to a tag as a **URL/URI record**, for example with the free NFC Tools app (Write → Add a record → URL/URI).
-  3. Phone B holds near the tag and taps the banner. Click opens straight to "Add <A>?".
+  3. Phone B holds near the tag and taps the banner. Click opens straight to A's confirm card.
 - **Click tag:** write `clickbracelet://click/<click id>` for one of phone B's clicks. Tapping it opens that click, expanded.
 
 ---

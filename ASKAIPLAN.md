@@ -6,11 +6,15 @@ Turn the **Ask** tab into an AI assistant that answers questions about the signe
 
 ## Current state
 
-Phase 3 is done. In the app, once signed in with real clicks, the Ask tab sends each question and the chat so far to `App.tsx`, which calls `ask-clicks` and passes the answer back into the chat. If the call fails, or no answer arrives within 30 seconds, the page answers with the old keyword search, `askClick()`. Dev builds log the reason in the Expo terminal. The web preview and signed-out sessions always use the keyword search.
+Phases 1–3 are done. Phase 4 and the per-user daily cap and test questions (build order steps 5–6) are not.
 
-Phase 1 is done. Clicks live in the Supabase `clicks` table, and after sign-in the app replaces the demo `CLICK_DATA` with the user's own clicks. Note and event edits and removed clicks are saved back. Dev builds call `seed_demo_clicks()` on sign-in, which gives an account with no clicks the 12 prototype demo clicks. The hair-from-photo field was dropped from real clicks.
+Phase 1 is done. Clicks live in the Supabase `clicks` table, and after sign-in the app replaces the demo `CLICK_DATA` with the user's own clicks. Note and event edits and removed clicks are saved back. Dev builds and phone builds (not the public website) call `seed_demo_clicks()` on sign-in, which gives an account with no clicks the 11 prototype demo clicks. The hair-from-photo field was dropped from real clicks.
 
 Phase 2 is done. The `ask-clicks` Edge Function (`supabase/functions/ask-clicks/index.ts`) is deployed. It needs the `ANTHROPIC_API_KEY` secret set in Supabase before it can answer (Dashboard → Edge Functions → Secrets). It takes `{ question, history?: { role: 'user' | 'assistant', text }[], localTime? }` and returns `{ text, people: { id, reason }[] }`, or `{ error }` with a non-200 status. It logs each question's token usage to the function logs.
+
+Phase 3 is done. Once signed in with real clicks, the Ask tab, on phones and on the web, sends each question and the chat so far to `App.tsx`, which calls `ask-clicks` and passes the answer back into the chat. If the call fails, every build shows an "Ask AI is unavailable" alert with the reason and logs it, and the page answers with the old keyword search, `askClick()`. If no answer arrives within 30 seconds, the page also falls back to the keyword search. Signed-out sessions, and sessions whose clicks haven't loaded, always use the keyword search.
+
+The page also has a prototype Premium gate: after one free answer, Ask shows an "Upgrade to Premium" prompt that leads to a mock Payment screen ($4.99/month) or takes an access code. No real payment is taken.
 
 ## Key idea: look up the data on every question
 
