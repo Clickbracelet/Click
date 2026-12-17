@@ -111,7 +111,7 @@ In Xcode, select the **Click** project, then the **Click** target, then **Signin
 - **Team:** your Personal Team (the Apple ID from 1.4)
 - **Automatically manage signing:** on
 
-If Xcode shows an error that the bundle identifier `com.sabinechung.clickbracelet` is unavailable, another Apple team already owns it. Change `ios.bundleIdentifier` in `app.json` to something unique, for example `com.<yourname>.clickbracelet`, then run 2.1 again and redo this step. Links keep working, because they use the `clickbracelet` scheme, not the bundle ID.
+If Xcode shows an error that the bundle identifier `com.ClickBracelet.Click` is unavailable, another Apple team already owns it. Change `ios.bundleIdentifier` in `app.json` to something unique, for example `com.<yourname>.clickbracelet`, then run 2.1 again and redo this step. Links keep working, because they use the `clickbracelet` scheme, not the bundle ID.
 
 `--clean` in 2.1 resets this setting, so redo 2.2 whenever you run prebuild with `--clean`.
 

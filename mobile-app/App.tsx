@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
 import { Alert, Platform, SafeAreaView, Share, StyleSheet } from 'react-native';
 import * as Linking from 'expo-linking';
+import * as SplashScreen from 'expo-splash-screen';
 import * as WebBrowser from 'expo-web-browser';
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import qrcode from 'qrcode-generator';
@@ -12,6 +13,14 @@ import { supabase } from './src/supabase';
 
 // On web this closes the Google sign-in popup and hands its result to the app.
 WebBrowser.maybeCompleteAuthSession();
+
+// The splash screen's automatic hiding doesn't fire in development builds (the
+// expo-dev-client launcher swaps the root view), which left the logo covering the
+// welcome screen. Keep it up until the page says it's ready, then hide it ourselves.
+// The timeout makes sure a page that never loads can't leave the app stuck on the logo.
+void SplashScreen.preventAutoHideAsync().catch(() => undefined);
+const hideSplash = () => void SplashScreen.hideAsync().catch(() => undefined);
+setTimeout(hideSplash, 5000);
 
 const html: string = require('./html.json');
 
@@ -517,6 +526,7 @@ export default function App() {
       }
     } else if (message === 'page-ready') {
       pageReady.current = true;
+      hideSplash();
       await openPendingSignIn();
       await openPendingLink();
     } else if (message === 'get-share-link') {

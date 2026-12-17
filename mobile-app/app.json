@@ -10,7 +10,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.sabinechung.clickbracelet"
+      "bundleIdentifier": "com.ClickBracelet.Click"
     },
     "android": {
       "adaptiveIcon": {
