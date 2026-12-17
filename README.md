@@ -28,6 +28,7 @@ node -e "const fs=require('fs'); fs.writeFileSync('html.json', JSON.stringify(fs
 - [PLAN.md](PLAN.md): product vision, roadmap and the change log of decisions.
 - [SHAREPLAN.md](SHAREPLAN.md): share links, QR codes and NFC tags.
 - [ASKAIPLAN.md](ASKAIPLAN.md): the Ask AI assistant, its privacy design and costs.
+- [ARCHITECTURE.md](ARCHITECTURE.md): options for the long-term architecture, with trade-offs, and where to learn more.
 
 ## Quick start
 
