@@ -24,6 +24,7 @@ node -e "const fs=require('fs'); fs.writeFileSync('html.json', JSON.stringify(fs
 
 - [EXPOINSTRUCTIONS.md](EXPOINSTRUCTIONS.md): run the app on your phone with Expo Go, or in the browser.
 - [IOSPLAN.md](IOSPLAN.md): build and install the real iOS app with a free Apple ID.
+- [BLUETOOTH.md](BLUETOOTH.md): read a bracelet's ID over Bluetooth, with nRF Connect standing in for the bracelet (needs a native build, not Expo Go).
 - [PLAN.md](PLAN.md): product vision, roadmap and the change log of decisions.
 - [SHAREPLAN.md](SHAREPLAN.md): share links, QR codes and NFC tags.
 - [ASKAIPLAN.md](ASKAIPLAN.md): the Ask AI assistant, its privacy design and costs.

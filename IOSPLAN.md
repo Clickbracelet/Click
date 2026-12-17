@@ -122,6 +122,7 @@ npx expo run:ios --device --configuration Release
 ```
 - Pick the phone from the list.
 - `Release` bundles the app code inside, so the app runs without the Mac or Expo Go. The first build takes a while.
+- The build includes Bluetooth for **Read bracelet ID** ([BLUETOOTH.md](BLUETOOTH.md)). iOS asks for Bluetooth permission the first time it's used. For day-to-day Bluetooth work, leave out `--configuration Release` to get a development build that reloads code from the Mac (`npx expo start --dev-client`).
 
 ### 2.4 Trust the app on the phone (first install only)
 The first launch is blocked as an "Untrusted Developer". On the phone, go to **Settings → General → VPN & Device Management**, tap the Apple ID and choose **Trust**. Then open Click.

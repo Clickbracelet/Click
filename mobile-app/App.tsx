@@ -5,6 +5,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import qrcode from 'qrcode-generator';
+import { readBraceletId } from './src/bracelet';
 import { ClickPage, type ClickPageHandle } from './src/ClickPage';
 import { OpenInAppBar } from './src/OpenInAppBar';
 import { supabase } from './src/supabase';
@@ -524,6 +525,16 @@ export default function App() {
       } catch (error) {
         setPageState({ shareOpen: false });
         showAlert('Could not get your share link', error instanceof Error ? error.message : 'Please try again.');
+      }
+    } else if (message === 'read-bracelet') {
+      // Bluetooth proof of concept (BLUETOOTH.md): read the nearest bracelet's ID and show it.
+      setPageState({ bleStatus: 'scanning' });
+      try {
+        const id = await readBraceletId();
+        setPageState({ bleStatus: 'found', bleId: id });
+      } catch (error) {
+        setPageState({ bleStatus: 'error' });
+        showAlert('Could not read your bracelet', error instanceof Error ? error.message : 'Please try again.');
       }
     } else if (message === 'reset-share-link') {
       try {

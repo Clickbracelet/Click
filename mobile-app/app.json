@@ -32,6 +32,15 @@
           "resizeMode": "contain",
           "backgroundColor": "#FAF7F2"
         }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": [],
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "Click uses Bluetooth to connect to your bracelet."
+        }
       ]
     ]
   }

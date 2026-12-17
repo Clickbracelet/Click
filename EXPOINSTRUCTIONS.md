@@ -93,6 +93,8 @@ The first load takes a little while as the app bundles. After that, saving a fil
 
 > **Do not use `npm run ios` or `npm run android`.** In this project, those run `expo run:ios` / `expo run:android`, which do full native builds with Xcode / Android Studio. For Expo Go, always use `npx expo start`.
 
+> **Bluetooth needs a native build.** Everything else works in Expo Go, but **Read bracelet ID** (You → Your bracelet) can't. Expo Go has no Bluetooth module, so it shows "Bluetooth needs the Click development build". See [BLUETOOTH.md](BLUETOOTH.md).
+
 ### Your phone and computer must be able to reach each other
 
 By default, Expo Go connects straight to your computer over the local network. Both devices must be on the **same Wi-Fi network**, and that network must allow devices to talk to each other. Many university, office and public networks block this. See [Can't connect from the phone](#cant-connect-from-the-phone-stuck-loading-or-could-not-connect-to-server) below.
