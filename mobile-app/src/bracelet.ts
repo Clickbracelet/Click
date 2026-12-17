@@ -58,7 +58,18 @@ const requestAndroidPermissions = async () => {
   }
 };
 
-// Scans for the first device advertising the bracelet service.
+// The advertised name, compared without case or spaces ("Click Bracelet", "CLICKBRACELET").
+const BRACELET_NAME = 'clickbracelet';
+
+// A device is a bracelet if it advertises the bracelet service. Some stand-ins, such as a
+// LightBlue virtual device, host the service but leave it out of their advertisement, so
+// the advertised name also counts. Reading the ID afterwards confirms the service is there.
+const isBracelet = (device: Device) =>
+  [...(device.serviceUUIDs ?? []), ...(device.overflowServiceUUIDs ?? [])].some(
+    (uuid) => uuid.toUpperCase() === BRACELET_SERVICE_UUID,
+  ) || (device.localName ?? device.name ?? '').replace(/\s+/g, '').toLowerCase() === BRACELET_NAME;
+
+// Scans for the first nearby bracelet.
 const findBracelet = (ble: BleManager, timeoutMs: number) =>
   new Promise<Device>((resolve, reject) => {
     let done = false;
@@ -74,10 +85,11 @@ const findBracelet = (ble: BleManager, timeoutMs: number) =>
       () => finish(new Error('No bracelet found nearby. Make sure it’s advertising and close to this phone.')),
       timeoutMs,
     );
+    // No service filter: a filtered scan would never report a bracelet found only by its name.
     ble
-      .startDeviceScan([BRACELET_SERVICE_UUID], null, (error, device) => {
+      .startDeviceScan(null, null, (error, device) => {
         if (error) finish(error);
-        else if (device) finish(null, device);
+        else if (device && isBracelet(device)) finish(null, device);
       })
       .catch((error: Error) => finish(error));
   });
@@ -91,7 +103,13 @@ export const readBraceletId = async (timeoutMs = 15000): Promise<string> => {
   try {
     const device = await found.connect({ timeout: 10000 });
     await device.discoverAllServicesAndCharacteristics();
-    const characteristic = await device.readCharacteristicForService(BRACELET_SERVICE_UUID, BRACELET_ID_CHAR_UUID);
+    const characteristic = await device
+      .readCharacteristicForService(BRACELET_SERVICE_UUID, BRACELET_ID_CHAR_UUID)
+      .catch(() => {
+        throw new Error(
+          `Found "${found.localName ?? found.name ?? 'a device'}", but it doesn’t have the bracelet’s ID characteristic. Check its service and characteristic UUIDs.`,
+        );
+      });
     const id = characteristic.value ? atob(characteristic.value).trim() : '';
     if (!id) throw new Error('The bracelet didn’t send an ID.');
     return id;

@@ -25,11 +25,11 @@ Click looks for this service. Anything that serves it works as a bracelet: nRF C
 | Service UUID | `C11C0001-6B1A-4D2B-9C3E-0A1B2C3D4E5F` |
 | ID characteristic UUID | `C11C0002-6B1A-4D2B-9C3E-0A1B2C3D4E5F`, property **Read** |
 | Value | The ID as UTF-8 text, for example `12345` |
-| Advertised name | `Click Bracelet` (optional, for recognising it in scanners) |
+| Advertised name | `Click Bracelet` (case and spaces don't matter). Needed only if the service UUID isn't in the advertisement |
 
 ### Why it works this way (iOS limits)
 - An iPhone advertising as a peripheral can only include a **name and service UUIDs**, with no manufacturer or service data. So the ID can't be broadcast. Click **connects and reads** the characteristic instead.
-- iPhones use random Bluetooth addresses that change, so Click finds the bracelet by its **service UUID**, never by address.
+- iPhones use random Bluetooth addresses that change, so Click never finds the bracelet by address. It takes the first device that **advertises the service UUID** or, failing that, **advertises the name `Click Bracelet`**. Some stand-ins (LightBlue virtual devices) host the service but don't put its UUID in the advertisement, which is why the name also counts. Either way, Click then reads the ID characteristic, so a device that only has the right name fails with a clear message.
 - When nRF Connect goes to the background, iOS stops advertising the name and hides the service UUID, so Click can't find it. Keep nRF Connect open with the screen on.
 
 ---
@@ -81,14 +81,15 @@ Change the value in nRF Connect and tap again to read the new one.
 | "Bluetooth bracelets work in the Click phone app" | You're on the website. Use the phone app. |
 | "Turn on Bluetooth" | Turn on Bluetooth in Control Center or Settings on phone A. |
 | "Allow Bluetooth for Click in Settings" | Settings → Click → turn on Bluetooth. |
-| "No bracelet found nearby" (after about 15 s) | nRF Connect isn't advertising, is in the background, or the service UUID doesn't match exactly. Check the service with another scanner first. |
+| "No bracelet found nearby" (after about 15 s) | The stand-in isn't advertising, is in the background, or advertises neither the service UUID nor the name `Click Bracelet`. In a scanner, check its advertisement shows one of them. LightBlue leaves the service UUID out, so give its virtual device the name `Click Bracelet`. |
+| "Found …, but it doesn't have the bracelet's ID characteristic" | A device with the bracelet's name was found, but its service or characteristic UUID doesn't match. Fix the UUIDs on phone B. |
 | "The bracelet didn't send an ID" | The characteristic has no value. Set a UTF-8 value in nRF Connect. |
 | An old ID still shows after changing it | iOS caches the services it found. Turn Bluetooth off and on on phone A, then try again. |
 | Connection times out | Move the phones closer, and stop advertising and start it again on phone B. |
 
 ## How it's built
 
-- `mobile-app/src/bracelet.ts`: `readBraceletId()` waits for Bluetooth to be on, scans for the service UUID, connects, reads the characteristic and disconnects. It uses `react-native-ble-plx`.
+- `mobile-app/src/bracelet.ts`: `readBraceletId()` waits for Bluetooth to be on, scans for a device advertising the service UUID or the name `Click Bracelet`, connects, reads the characteristic and disconnects. It uses `react-native-ble-plx`.
 - `mobile-app/src/bracelet.web.ts`: the website's version, which only explains that the phone app is needed.
 - `App.tsx`: handles the page's `read-bracelet` message and sets `bleStatus` (`scanning`, `found` or `error`) and `bleId` in the page.
 - `Frontend.html`: the **Read bracelet ID** row in Your bracelet.
